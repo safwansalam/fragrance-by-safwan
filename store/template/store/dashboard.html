@@ -1,0 +1,143 @@
+{% extends 'store/base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div style="max-width:1100px; margin:0 auto; padding:48px; animation:fadeUp 0.6s ease both;">
+
+  <!-- Header -->
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:40px;">
+    <div>
+      <p style="font-size:10px; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:8px;">Owner Panel</p>
+      <h1 style="font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:300;">Manage Products</h1>
+    </div>
+    <div style="display:flex; gap:12px; align-items:center;">
+      <a href="{% url 'add_category' %}"
+         style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gold);
+                border:0.5px solid rgba(212,168,100,0.3); padding:14px 20px; transition:all 0.2s;"
+         onmouseover="this.style.borderColor='var(--gold)'; this.style.background='rgba(212,168,100,0.08)'"
+         onmouseout="this.style.borderColor='rgba(212,168,100,0.3)'; this.style.background='transparent'">
+        + Add Category
+      </a>
+      <a href="{% url 'add_product' %}" class="btn-gold">+ Add New Perfume</a>
+      <a href="{% url 'owner_logout' %}"
+         style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#8a5a5a;
+                border:0.5px solid rgba(138,90,90,0.3); padding:14px 20px; transition:all 0.2s;"
+         onmouseover="this.style.borderColor='#8a5a5a'; this.style.background='rgba(138,90,90,0.1)'"
+         onmouseout="this.style.borderColor='rgba(138,90,90,0.3)'; this.style.background='transparent'">
+        Logout
+      </a>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:40px;">
+    <div style="padding:28px; border:0.5px solid rgba(212,168,100,0.2); text-align:center;">
+      <p style="font-family:'Cormorant Garamond',serif; font-size:40px; color:var(--gold);">{{ products.count }}</p>
+      <p style="font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--dim); margin-top:6px;">Total Products</p>
+    </div>
+    <div style="padding:28px; border:0.5px solid rgba(212,168,100,0.2); text-align:center;">
+      <p style="font-family:'Cormorant Garamond',serif; font-size:40px; color:#5a8a60;">
+        {{ categories.count }}
+      </p>
+      <p style="font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--dim); margin-top:6px;">Categories</p>
+    </div>
+    <div style="padding:28px; border:0.5px solid rgba(212,168,100,0.2); text-align:center; display:flex; align-items:center; justify-content:center;">
+      <a href="/" style="color:var(--gold); font-size:13px; letter-spacing:3px; text-transform:uppercase; border:0.5px solid rgba(212,168,100,0.3); padding:12px 20px; transition:all 0.3s;"
+         onmouseover="this.style.background='var(--gold)';this.style.color='var(--dark)'"
+         onmouseout="this.style.background='transparent';this.style.color='var(--gold)'">
+        View Shop →
+      </a>
+    </div>
+  </div>
+
+  <!-- Categories List -->
+  {% if categories %}
+  <div style="margin-bottom:40px;">
+    <p style="font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--gold);
+              margin-bottom:16px; padding-bottom:12px; border-bottom:0.5px solid rgba(212,168,100,0.2);">
+      Categories
+    </p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      {% for cat in categories %}
+      <span style="padding:6px 18px; border:0.5px solid rgba(212,168,100,0.25);
+                   font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted);">
+        {{ cat.name }}
+      </span>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Products Table -->
+  {% if products %}
+  <table style="width:100%; border-collapse:collapse;">
+    <thead>
+      <tr style="border-bottom:0.5px solid rgba(212,168,100,0.3);">
+        <th style="padding:12px 8px; text-align:left; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:400;">Product</th>
+        <th style="padding:12px 8px; text-align:left; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:400;">Brand</th>
+        <th style="padding:12px 8px; text-align:left; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:400;">Price</th>
+        <th style="padding:12px 8px; text-align:left; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:400;">Stock</th>
+        <th style="padding:12px 8px; text-align:left; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:400;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+      <tr style="border-bottom:0.5px solid rgba(212,168,100,0.08); transition:background 0.2s;"
+          onmouseover="this.style.background='#130f0b'"
+          onmouseout="this.style.background='transparent'">
+
+        <td style="padding:16px 8px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            {% if product.image %}
+              <img src="{{ product.image.url }}" style="width:44px; height:44px; object-fit:cover; border:0.5px solid rgba(212,168,100,0.2);">
+            {% else %}
+              <div style="width:44px; height:44px; border:0.5px solid rgba(212,168,100,0.2); display:flex; align-items:center; justify-content:center; color:var(--dim);">🧴</div>
+            {% endif %}
+            <span style="font-size:14px;">{{ product.name }}</span>
+          </div>
+        </td>
+
+        <td style="padding:16px 8px; font-size:13px; color:var(--muted);">{{ product.brand }}</td>
+
+        <td style="padding:16px 8px; font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--gold);">
+          ₹{{ product.price }}
+        </td>
+
+        <td style="padding:16px 8px;">
+          {% if product.stock > 0 %}
+            <span style="font-size:11px; color:#5a8a60; border:0.5px solid #5a8a60; padding:4px 10px;">{{ product.stock }}</span>
+          {% else %}
+            <span style="font-size:11px; color:#8a5a5a; border:0.5px solid #8a5a5a; padding:4px 10px;">Out</span>
+          {% endif %}
+        </td>
+
+        <td style="padding:16px 8px;">
+          <div style="display:flex; gap:8px;">
+            <a href="{% url 'edit_product' product.pk %}"
+               style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gold);
+                      border:0.5px solid rgba(212,168,100,0.3); padding:6px 14px; transition:all 0.2s;"
+               onmouseover="this.style.borderColor='var(--gold)'"
+               onmouseout="this.style.borderColor='rgba(212,168,100,0.3)'">Edit</a>
+            <a href="{% url 'delete_product' product.pk %}"
+               onclick="return confirm('Delete {{ product.name }}? This cannot be undone.')"
+               style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#8a5a5a;
+                      border:0.5px solid rgba(138,90,90,0.3); padding:6px 14px; transition:all 0.2s;"
+               onmouseover="this.style.borderColor='#8a5a5a'"
+               onmouseout="this.style.borderColor='rgba(138,90,90,0.3)'">Delete</a>
+          </div>
+        </td>
+
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% else %}
+  <div style="text-align:center; padding:60px; border:0.5px solid rgba(212,168,100,0.15);">
+    <p style="font-family:'Cormorant Garamond',serif; font-size:24px; color:var(--muted); margin-bottom:20px;">No products yet</p>
+    <a href="{% url 'add_product' %}" class="btn-gold">+ Add Your First Perfume</a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

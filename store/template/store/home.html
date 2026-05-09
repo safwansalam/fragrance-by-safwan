@@ -1,0 +1,61 @@
+{% extends 'store/base.html' %}
+{% block title %}Our Collection{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <p class="eyebrow">New Arrivals — 2026</p>
+  <h1>Wear a <em>Story</em><br>on Your Skin</h1>
+  <p>Handcrafted fragrances, distilled from rare botanicals</p>
+  <a href="#collection" class="btn-gold">Explore Collection</a>
+</section>
+
+<div class="section-label" id="collection">Featured Fragrances</div>
+
+<div class="product-grid">
+  {% for product in products %}
+  <div class="product-card">
+    <a href="{% url 'product_detail' product.pk %}">
+      <div class="product-img-wrap">
+        {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% else %}
+          <img src="https://placehold.co/300x300/1a1208/d4a864?text={{ product.name }}" alt="{{ product.name }}">
+        {% endif %}
+      </div>
+      <p class="product-brand">{{ product.brand }}</p>
+      <h3 class="product-name">{{ product.name }}</h3>
+      <p class="product-desc">{{ product.description|truncatewords:12 }}</p>
+    </a>
+    <div class="product-footer">
+      <span class="product-price">₹{{ product.price }}</span>
+      <form method="POST" action="{% url 'add_to_cart' product.pk %}">
+        {% csrf_token %}
+        <button class="add-to-cart" type="submit" title="Add to cart">+</button>
+      </form>
+    </div>
+  </div>
+  {% empty %}
+    <p style="padding:60px; color:var(--muted); grid-column:1/-1; text-align:center; letter-spacing:2px; font-size:13px;">
+      No products yet — add some via <a href="/admin/" style="color:var(--gold);">admin panel</a>
+    </p>
+  {% endfor %}
+</div>
+
+<div class="footer-banner">
+  <div class="footer-quote">Discover your<br><span>signature scent</span></div>
+  <div>
+    <p style="font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--dim); margin-bottom:12px;">Filter by note</p>
+    <div class="filter-tags">
+      <a href="/" class="filter-tag {% if not request.GET.category %}active{% endif %}">All</a>
+      {% for cat in categories %}
+        <a href="?category={{ cat.id }}"
+           class="filter-tag {% if request.GET.category == cat.id|stringformat:'s' %}active{% endif %}">
+          {{ cat.name }}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}
